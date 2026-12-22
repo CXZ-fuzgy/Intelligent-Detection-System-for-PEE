@@ -1,4 +1,4 @@
-# PEE-ide
+# Intelligent Detection System for PEE
 PEE智能检测系统，是基于YOLO为基础模型进行画框的实时检测系统，主要可以用于PEE是否正确佩戴和是否进行进入特定工作岗位不允许佩戴PEE的特定检测系统。
 # 劳保智检 PEE4.0.0
 
