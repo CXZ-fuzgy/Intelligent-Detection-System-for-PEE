@@ -1,0 +1,13 @@
+{
+  "appId": "com.laobao.safety",
+  "appName": "劳保智检",
+  "webDir": "dist/public",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

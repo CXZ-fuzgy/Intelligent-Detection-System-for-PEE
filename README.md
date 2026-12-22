@@ -1,5 +1,3 @@
-# Intelligent Detection System for PEE
-PEE智能检测系统，是基于YOLO为基础模型进行画框的实时检测系统，主要可以用于PEE是否正确佩戴和是否进行进入特定工作岗位不允许佩戴PEE的特定检测系统。
 # 劳保智检 PEE4.0.0
 
 面向工厂、工地、仓储现场的劳保穿戴智能检测应用。检测端与 AI 训练端共用一套界面，默认**免登录、打开即用**，
@@ -44,7 +42,7 @@ PEE智能检测系统，是基于YOLO为基础模型进行画框的实时检测�
   - `pose.onnx`（约 13.7 MB）：人体框与 17 个关键点（用于人框/头框/左右手框与跟踪）；
   - `ppe6.onnx`（约 11 MB）：取第 0 类作为手套。
 - **类别管理种子有 6 类**：安全帽、反光背心、手套、安全绳、防护服、绝缘鞋。
-  但当前本机模型**只支持安全帽、反光背心、手套** 三项参与自动判定；安全绳、防护服、绝缘鞋属于
+但当前本机模型**只支持安全帽、反光背心、手套** 三项参与自动判定；安全绳、防护服、绝缘鞋属于
   `unsupported`，不能作为工位必需项（创建/编辑工位会被拒绝并列出支持项），也不会被静默当作“缺失”报警。
 - 安全帽/反光背心/手套按人（头/躯干/手）判定；静态图片跳过多帧确认，单帧即结论；每次新输入重置检测状态，
   预览、结果卡、报警与记录使用同一结论。同一输入同配置结果一致。
@@ -107,3 +105,22 @@ npm run test:soak             # 长稳（默认 60 分钟，可用 SOAK_MINUTES 
 node tests/mock-llm.mjs       # 终端 A：mock LLM（5055）
 node tests/e2e/v2-features.mjs# 终端 B：LLM 不可用/0 标注时失败
 ```
+
+脚本细节与环境变量见 [tests/README.md](tests/README.md)。性能/LLM 等“失败即失败”的原则：
+`perf.mjs` 采样不到真实推理耗时不再退出 0；`v2-features.mjs` 在 LLM 服务不可用或标注 0 张时判失败。
+应用内自动测试使用真实 ONNX 模型/真实测试图/真实训练产物与独立 holdout，不再使用合成红蓝方块作为通过依据。
+
+完整整改要求见 `verification/baseline-reports/AI代码更改要求_完整版.md`，验收证据以 `verification/` 与
+`tests/reports/` 中实际运行记录为准；逐项结论、修改清单、证据与遗留/环境限制见 **`PEE4.0.0-整改交付报告.md`**。
+
+## 目录
+
+- `src/lib/local/`：本机数据层（IndexedDB）、业务处理器、统一审计、能力矩阵、模型注册/校验、训练与蒸馏核心。
+- `src/lib/detection/`：ONNX Runtime Web 推理、场景检测（按人部位判定）、跟踪、报警。
+- `src/lib/generic/`：通用标定的类型/模板/规则/数据流/自测与通用处理器。
+- `src/pages/`：检测端与训练端页面；`src/components/Shell.tsx` 为导航与版本显示。
+- `electron/`：桌面端主进程（同端口 46800）与打包后版本信息。
+- `public/`：图标、manifest、语音、三个 ONNX 模型、ORT WASM；`dist/public/` 为构建产物。
+- `tests/`：Playwright 端到端、性能/长稳脚本、夹具与运行报告；`tests/README.md` 为测试说明。
+- `verification/`：基线报告、整改契约与验收证据（不要随意修改基线数据）。
+- `archive/`：已归档旧栈与历史文档（见 `archive/README.md`）。
